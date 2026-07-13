@@ -1,0 +1,38 @@
+{
+    "sqltools.connections": [
+        {
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 5432,
+            "driver": "PostgreSQL",
+            "name": "Local PostgreSQL",
+            "database": "postgres",
+            "username": "postgres",
+            "password": "Jaat@123"
+        },
+        {
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 5432,
+            "driver": "PostgreSQL",
+            "name": "Company Master",
+            "group": "Local ",
+            "database": "company_master",
+            "username": "postgres",
+            "password": "Jaat@123"
+        },
+        {
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 5432,
+            "driver": "PostgreSQL",
+            "name": "Local Postgres",
+            "database": "company_master",
+            "username": "postgres",
+            "password": "Jaat@123"
+        }
+    ]
+}
