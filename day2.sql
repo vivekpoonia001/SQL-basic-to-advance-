@@ -1,0 +1,60 @@
+-- CREATE TABLE users (
+--     user_id SERIAL PRIMARY KEY,
+--     username VARCHAR(50) UNIQUE NOT NULL,
+--     email VARCHAR(100) UNIQUE NOT NULL,
+--     password_hash VARCHAR(255) NOT NULL,
+--     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- );
+-- CREATE TABLE posts (
+--     post_id SERIAL PRIMARY KEY,
+--     user_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+--     title VARCHAR(200) NOT NULL,
+--     content TEXT NOT NULL,
+--     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+--     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+-- CREATE TABLE comments (
+--     comment_id SERIAL PRIMARY KEY,
+--     post_id INTEGER NOT NULL REFERENCES posts(post_id) ON DELETE CASCADE,
+--     user_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+--     content TEXT NOT NULL,
+--     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- );
+-- INSERT INTO users (username, email, password_hash) VALUES
+-- ('alice', 'alice@example.com', 'hashed_pw_1'),
+-- ('bob', 'bob@example.com', 'hashed_pw_2');
+-- INSERT INTO posts (user_id, title, content) VALUES
+-- (1, 'My First Post', 'This is the content of my first post.'),
+-- (1, 'Learning Postgres', 'Foreign keys are cool!'),
+-- (2, 'Bob''s Thoughts', 'Just sharing some thoughts here.');
+-- INSERT INTO comments (post_id, user_id, content) VALUES
+-- (1, 2, 'Nice first post, Alice!'),
+-- (1, 1, 'Thanks Bob!'),
+-- (2, 2, 'Totally agree about foreign keys.');
+-- SELECT 
+--     p.title AS post_title,
+--     u.username AS post_author,
+--     c.content AS comment_text,
+--     cu.username AS commenter
+-- FROM posts p
+-- JOIN users u ON p.user_id = u.user_id
+-- LEFT JOIN comments c ON c.post_id = p.post_id
+-- LEFT JOIN users cu ON c.user_id = cu.user_id
+-- -- ORDER BY p.post_id;
+-- select * from users;
+-- select username, email from users ;
+-- select * from users
+-- where username = 'bob';
+-- select * from users
+-- where user_id = 1;
+-- select * from posts
+-- where title like '%Post%';
+-- select * from comments 
+-- where content like '%Thanks%';
+-- select * from posts
+-- where user_id >1;
+-- select * from comments
+-- where post_id = 1 and user_id = 2;
+-- select * from posts
+-- where user_id = 1 or user_id = 3;
+-- select * from posts
+-- order by title asc;
