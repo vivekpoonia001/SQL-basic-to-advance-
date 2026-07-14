@@ -1,0 +1,124 @@
+-- -- 1. Categories
+-- CREATE TABLE Categories (
+--     CategoryID   INT PRIMARY KEY,
+--     CategoryName VARCHAR(50) UNIQUE NOT NULL
+-- );
+
+-- -- 2. Products
+-- CREATE TABLE Products (
+--     ProductID   INT PRIMARY KEY,
+--     ProductName VARCHAR(100) NOT NULL,
+--     CategoryID  INT,
+--     Price       DECIMAL(10,2) CHECK (Price > 0),
+--     FOREIGN KEY (CategoryID) REFERENCES Categories(CategoryID)
+-- );
+
+-- -- 3. Customers
+-- CREATE TABLE Customers (
+--     CustomerID   INT PRIMARY KEY,
+--     CustomerName VARCHAR(100) NOT NULL,
+--     Email        VARCHAR(100) UNIQUE,
+--     City         VARCHAR(50) DEFAULT 'Ludhiana',
+--     Age          INT CHECK (Age >= 18),
+--     JoinDate     DATE NOT NULL
+-- );
+
+-- -- 4. Orders
+-- CREATE TABLE Orders (
+--     OrderID    INT PRIMARY KEY,
+--     CustomerID INT,
+--     ProductID  INT,
+--     Quantity   INT CHECK (Quantity > 0),
+--     OrderDate  DATE NOT NULL,
+--     FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID),
+--     FOREIGN KEY (ProductID) REFERENCES Products(ProductID)
+-- );
+-- 1. Categories
+-- INSERT INTO Categories (CategoryID, CategoryName) VALUES
+-- (1, 'Electronics'),
+-- (2, 'Groceries'),
+-- (3, 'Clothing'),
+-- (4, 'Furniture'),
+-- (5, 'Books');
+
+-- -- 2. Products
+-- INSERT INTO Products (ProductID, ProductName, CategoryID, Price) VALUES
+-- (101, 'Wireless Mouse', 1, 799.00),
+-- (102, 'Basmati Rice 5kg', 2, 650.50),
+-- (103, 'Cotton T-Shirt', 3, 499.00),
+-- (104, 'Office Chair', 4, 4999.99),
+-- (105, 'SQL Guide Book', 5, 350.00);
+
+-- -- 3. Customers
+-- INSERT INTO Customers (CustomerID, CustomerName, Email, City, Age, JoinDate) VALUES
+-- (201, 'Amit Sharma', 'amit.sharma@email.com', 'Ludhiana', 28, '2023-01-15'),
+-- (202, 'Priya Verma', 'priya.verma@email.com', 'Delhi', 34, '2022-11-02'),
+-- (203, 'Rohan Gupta', 'rohan.gupta@email.com', 'Mumbai', 22, '2024-03-10'),
+-- (204, 'Sneha Kaur', 'sneha.kaur@email.com', 'Chandigarh', 19, '2023-07-25'),
+-- (205, 'Vikram Singh', DEFAULT, 'Ludhiana', 45, '2021-09-05');
+
+-- -- 4. Orders
+-- INSERT INTO Orders (OrderID, CustomerID, ProductID, Quantity, OrderDate) VALUES
+-- (301, 201, 101, 2, '2024-01-10'),
+-- (302, 202, 103, 1, '2024-02-14'),
+-- (303, 203, 104, 1, '2024-03-05'),
+-- (304, 204, 102, 3, '2024-04-20'),
+-- (305, 205, 105, 5, '2024-05-01');
+-- select * from Categories;
+-- select * from Products;     
+-- select * from Customers;
+-- select * from Orders;
+-- select * FROM categories;
+-- select * from customers; 
+-- select distinct city from customers;
+-- select productname from products where price >500;
+-- select customername , age from customers
+-- where age between 25 and 30 ;
+-- select customername , city FROM  customers 
+-- where city = 'Delhi'or city = 'Mumbai';
+-- select productname, price from  products
+-- order by price desc 
+-- limit 3;
+-- select productname, price from  products
+-- order by price desc 
+-- limit 1;
+-- select city , count(*) as customer_count from customers
+-- group by city ;
+-- select city , count(*) as customer_count from customers
+-- group by city
+-- having count (*)>1; ;
+-- select productname,price ,
+-- case WHEN price>1000 then 'Premium Product'
+-- when price between 500 and 1000 then 'Standard'
+-- else 'BUdgetProduct'
+-- end as product_category 
+-- from products;
+
+-- select productname,price ,
+-- case WHEN price>1000 then 10
+-- when price between 500 and 1000 then 5
+-- else 2
+-- end as Discount_Price
+-- from products;
+-- select c.customername , p.productname, q.quantity
+-- from orders q
+-- join customers c on c.customerid= q.customerid
+-- join products p on p.productid = q.productid;
+-- select c.customername , c.customerid 
+-- FROM customers c
+-- left join orders o on c.customerid = o.customerid
+-- where o.orderid is Null ;
+-- select productname, price,
+-- price>(select avg(price) from products) 
+-- from products;
+-- select productname from products
+-- order by price desc 
+-- limit 1 offset 1;
+-- select productname from products
+-- order by price desc 
+-- limit 1 offset 2;
+select c.categoryname , count(*) as product_count
+from products p 
+join categories c on c.categoryid = p.catergoryid
+group by c.categoryname;
+
