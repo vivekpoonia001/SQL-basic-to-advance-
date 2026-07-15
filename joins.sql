@@ -1,0 +1,113 @@
+-- create table departments(
+--     department_id int primary key,
+--     department_name varchar(20)
+-- );
+-- insert into Departments values
+-- (1,'IT'),
+-- (2,'HR'),
+-- (3,'Finance'),
+-- (4,'Sales'),
+-- (5,'Marketting');
+-- select * from departments;
+-- create table faculty(
+--     emp_id int primary key,
+--     emp_name varchar(20),
+--     department_id int
+-- );
+-- insert into faculty values
+-- (101,'Rahul',1),
+-- (102,'Aman',2),
+-- (103,'Priya',1),
+-- (104,'Neha',3),
+-- (105,'Karan',null);
+-- select * from faculty;
+
+-- inner join
+-- select d.department_name , d.department_id, f.emp_name
+-- from departments d
+-- inner join 
+-- faculty f on f.department_id = d.department_id;
+-- left join 
+-- select d.department_name , d.department_id, f.emp_name,f.emp_id
+-- from departments d
+-- left JOIN
+-- faculty f on f.department_id = d.department_id;
+
+-- -- right join 
+-- select d.department_id , d.department_name, f.emp_name, f.emp_id
+-- from departments d
+-- right join faculty f  on  f.department_id = d.department_id;
+
+-- left anti join 
+-- select * from departments d 
+-- left join faculty f ON
+-- f.department_id = d.department_id
+-- where f.emp_id is null;
+-- right anti join 
+-- select * from departments d 
+-- right join faculty f on 
+-- f.department_id = d.department_id
+-- where d.department_id is null;
+
+-- create table residence(id int primary key,
+-- Name varchar(30) not null , City varchar(25));
+-- insert into residence values
+-- (101,'Rahul','Chandigarh'),
+-- (102,'Aman','Delhi'),
+-- (103,'Priya','Chandigarh'),
+-- (104,'Neha','Delhi'),
+-- (105,'NItya','Jammu');
+
+-- create table Staff(
+-- Id int primary key,
+-- Name varchar(30) not null,
+-- Manager_Id int );
+-- insert into Staff values
+-- (1,'Abhinav',null),
+-- (2,'Aniket',1),
+-- (3,'Harpreet',1),
+-- (4,'Karan',2);
+-- select id from  residence 
+-- union 
+-- select id from staff;
+-- select id from residence 
+-- union all 
+-- select id from staff;
+--  select * from employees;
+--  CREATE TABLE Product (
+--     ProductID   INT PRIMARY KEY,
+--     ProductName VARCHAR(100) NOT NULL,
+--     CategoryID  INT,
+--     Price       DECIMAL(10,2) CHECK (Price > 0)
+-- );
+
+-- INSERT INTO Product (ProductID, ProductName, CategoryID, Price) VALUES
+-- (101, 'Wireless Mouse',       1, 799.00),
+-- (102, 'Mechanical Keyboard',  1, 2499.00),
+-- (103, 'USB-C Charger',        1, 799.00),   -- tie with Wireless Mouse
+-- (104, 'Bluetooth Speaker',    1, 1599.00),
+-- (105, 'Webcam HD',            1, 1599.00),  -- tie with Bluetooth Speaker
+-- (106, 'Basmati Rice 5kg',     2, 650.50),
+-- (107, 'Cooking Oil 1L',       2, 180.00),
+-- (108, 'Green Tea Pack',       2, 250.00),
+-- (109, 'Almonds 500g',         2, 650.50),   -- tie with Basmati Rice
+-- (110, 'Cotton T-Shirt',       3, 499.00),
+-- (111, 'Denim Jeans',          3, 1899.00),
+-- (112, 'Formal Shirt',         3, 999.00),
+-- (113, 'Office Chair',         4, 4999.99),
+-- (114, 'Study Table',          4, 3499.00),
+-- (115, 'Bookshelf',            4, 2199.00),
+-- (116, 'SQL Guide Book',       5, 350.00),
+-- (117, 'Python Crash Course',  5, 450.00),
+-- (118, 'Data Science Handbook',5, 899.00),
+-- (119, 'Novel - Fiction',      5, 250.00),
+-- (120, 'Puzzle Book',          5, 150.00);
+-- select * from Product;
+-- select productid , productname, round(avg(price) over(),2) as avg_salary
+-- from product;
+-- select productid, productname, price , row_number() over(order by price desc) as row_num
+-- from product;
+-- select productid, productname, price , rank() over(order by price desc) as row_num
+-- from product;
+select productid , productname , price , dense_rank() over(order by price desc) as ranking
+from product;
