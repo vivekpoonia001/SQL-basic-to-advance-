@@ -109,5 +109,9 @@
 -- from product;
 -- select productid, productname, price , rank() over(order by price desc) as row_num
 -- from product;
-select productid , productname , price , dense_rank() over(order by price desc) as ranking
-from product;
+-- select productid , productname , price , dense_rank() over(order by price desc) as ranking
+-- from product;
+select * from(select *  ,row_number() 
+over(partition by productname order by price desc) as row_num 
+from product)
+where row_num=1 ;

@@ -1,0 +1,121 @@
+
+-- CREATE TABLE Category (
+--     CategoryID   INT PRIMARY KEY,
+--     CategoryName VARCHAR(50) UNIQUE NOT NULL
+-- );
+
+-- CREATE TABLE Produ_ct (
+--     ProductID   INT PRIMARY KEY,
+--     ProductName VARCHAR(100) NOT NULL,
+--     CategoryID  INT,
+--     Price       DECIMAL(10,2) CHECK (Price > 0),
+--     FOREIGN KEY (CategoryID) REFERENCES Category(CategoryID)
+-- );
+
+-- CREATE TABLE Customer (
+--     CustomerID   INT PRIMARY KEY,
+--     CustomerName VARCHAR(100) NOT NULL,
+--     Email        VARCHAR(100) UNIQUE,
+--     City         VARCHAR(50) DEFAULT 'Ludhiana',
+--     Age          INT CHECK (Age >= 18),
+--     JoinDate     DATE NOT NULL
+-- );
+
+-- CREATE TABLE Orde_r (
+--     OrderID    INT PRIMARY KEY,
+--     CustomerID INT,
+--     ProductID  INT,
+--     Quantity   INT CHECK (Quantity > 0),
+--     OrderDate  DATE NOT NULL,
+--     FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID),
+--     FOREIGN KEY (ProductID) REFERENCES Produ_ct(ProductID)
+-- );
+
+-- -- Categories
+-- INSERT INTO Category (CategoryID, CategoryName) VALUES
+-- (1, 'Electronics'),
+-- (2, 'Furniture'),
+-- (3, 'Accessories'),
+-- (4, 'Stationery');
+-- INSERT INTO Produ_ct (ProductID, ProductName, CategoryID, Price) VALUES
+-- (101, 'Laptop',      1, 60000.00),
+-- (102, 'Mobile',       1, 30000.00),
+-- (103, 'Table',        2, 8000.00),
+-- (104, 'Chair',        2, 5000.00),
+-- (105, 'Bookshelf',    2, 7000.00),
+-- (106, 'Headphones',   3, 2000.00),
+-- (107, 'Keyboard',     3, 1500.00),  
+-- (108, 'Mouse',        3, 500.00),
+-- (109, 'Notebook',     4, 100.00),
+-- (110, 'Pen',          4, 20.00);
+-- INSERT INTO Customer (CustomerID, CustomerName, Email, City, Age, JoinDate) VALUES
+-- (201, 'Rahul',  'rahul@email.com',  'Delhi',     25, '2023-01-05'),
+-- (202, 'Priya',  'priya@email.com',  'Delhi',     28, '2023-02-10'),
+-- (203, 'Neha',   'neha@email.com',   'Mumbai',    22, '2023-03-15'),
+-- (204, 'Aman',   'aman@email.com',   'Delhi',     30, '2023-04-20'),
+-- (205, 'Sneha',  'sneha@email.com',  'Mumbai',    26, '2023-05-25'),
+-- (206, 'Vikram', 'vikram@email.com', 'Bangalore', 35, '2023-06-30');
+
+-- INSERT INTO Orde_r (OrderID, CustomerID, ProductID, Quantity, OrderDate) VALUES
+-- (301, 201, 101, 1, '2024-01-10'),  -- Rahul buys Laptop
+-- (302, 201, 108, 2, '2024-01-15'),  -- Rahul buys Mouse
+-- (303, 202, 106, 1, '2024-01-20'),  -- Priya buys Headphones (1st time)
+-- (304, 202, 106, 1, '2024-02-05'),  -- Priya buys Headphones (2nd time) -> Q34
+-- (305, 202, 104, 1, '2024-02-10'),  -- Priya buys Chair (different category) -> Q29
+-- (306, 204, 102, 2, '2024-02-15'),  -- Aman buys Mobile
+-- (307, 204, 103, 1, '2024-03-01'),  -- Aman buys Table
+-- (308, 205, 105, 1, '2024-03-05'),  -- Sneha buys Bookshelf
+-- (309, 205, 108, 3, '2024-03-10'),  -- Sneha buys Mouse
+-- (310, 206, 109, 10, '2024-04-01'), -- Vikram buys Notebook
+-- (311, 206, 110, 20, '2024-04-02'), -- Vikram buys Pen
+-- (312, 201, 102, 1, '2024-04-10'); 
+-- select * from Category;
+-- select * from Produ_ct;
+-- select * from Customer;
+-- select * from Orde_r;
+-- select productid, price, CASE
+-- when price >10000  then 'Expensive'
+-- when price between 5000 and 10000 then' Moderate'
+-- else'cheap'
+-- end as price_category
+-- from Produ_ct;
+-- select productname, price , case 
+-- when price >10000 then 10
+-- when price between 5000 and 10000 then 5
+-- else 2
+-- end as discount_percentage
+-- from Produ_ct;
+-- select c.CustomerName, p.ProductName, o.Quantity
+-- from Orde_r o
+-- inner join customer c on c.customerid = o.customerid
+-- inner join produ_ct p on p.productid = o.productid;
+--  select c.CustomerName, c.customerid
+-- from Customer c
+-- left join orde_r o on c.customerid = o.customerid
+-- where quantity is null;
+-- select p.productname , p.productid
+-- from produ_ct p 
+-- left join orde_r o on o.productid = p.productid
+-- where o.productid is null;
+-- select Productname , price
+-- from produ_ct
+-- where price>(select avg(price) from produ_ct);
+-- select productname , price 
+-- from produ_ct 
+-- order by price desc
+-- limit 1 offset 1;
+-- select productname , price 
+-- from Produ_ct 
+-- order by price desc
+-- limit 1 offset 2;
+-- select c.customername 
+-- from orde_r o
+--  join customer c on o.customerid = c.customerid
+--  join produ_ct p on p.productid = o.productid
+--  where p.price =(select max(price) from produ_ct );
+
+ select productname 
+ from produ_ct p  
+ left join orde_r o on o.productid = p.productid
+ where o.productid is null;
+ 
