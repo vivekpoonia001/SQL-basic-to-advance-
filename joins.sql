@@ -115,3 +115,4 @@ select * from(select *  ,row_number()
 over(partition by productname order by price desc) as row_num 
 from product)
 where row_num=1 ;
+

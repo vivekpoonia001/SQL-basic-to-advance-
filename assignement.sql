@@ -114,8 +114,18 @@
 --  join produ_ct p on p.productid = o.productid
 --  where p.price =(select max(price) from produ_ct );
 
- select productname 
- from produ_ct p  
- left join orde_r o on o.productid = p.productid
- where o.productid is null;
- 
+--  select p.productname 
+--  from produ_ct p  
+--  left join orde_r o on o.productid = p.productid
+--  where o.productid is null;
+--  select p.productname ,  count(*) as total_product 
+--  from produ_ct p 
+--  inner join orde_r o on o.productid = p.productid 
+--  group by p.productname ;
+-- select productname , price , row_number() over(order by price )
+-- from Produ_ct;
+-- select productname , price , rank() over(order by price desc)
+-- from produ_ct;
+select productname , price , dense_rank() over(order by price desc)
+from produ_ct ;
+select 
