@@ -126,6 +126,19 @@
 -- from Produ_ct;
 -- select productname , price , rank() over(order by price desc)
 -- from produ_ct;
-select productname , price , dense_rank() over(order by price desc)
-from produ_ct ;
-select 
+-- select productname , price , dense_rank() over(order by price desc)
+-- from produ_ct ;
+-- select productname , price , lag(price) over(order by price ) as previous_value
+-- from produ_ct;
+--  select productname , price , lead(price) over(order by price ) as previous_value
+--  from produ_ct;
+-- select categoryname, price , productname from
+-- (select c.categoryname, p.price , p.productname,
+-- row_number() over(partition by p.categoryid  order by p.price desc ) as rn from produ_ct p
+-- join categories c on c.categoryid = p.categoryid)
+-- where rn=1;
+select categoryname, price , productname from
+(select c.categoryname, p.price , p.productname,
+row_number() over(partition by p.categoryid  order by p.price desc ) as rn from produ_ct p
+join categories c on c.categoryid = p.categoryid)
+where rn<=2;

@@ -132,3 +132,29 @@
 -- select saleid , salemonth , lag(salesamount)
 -- over(order by saleid )
 -- as perivous_sales from Sales;
+-- select salesamount, salemonth ,coalesce(lag(salesamount) over(order by saleid), 0)
+-- from sales;
+-- select salesamount , salemonth , lead(salesamount) over(order by saleid)
+-- from sales;
+-- select salesamount, salemonth, 
+-- salesamount - lag(salesamount) over(order by saleid) as gross_profit from sales;
+-- create table MobileData(id int primary key,
+-- telephone_no bigint,
+-- mobile_no bigint,
+-- alternate_no bigint)
+
+-- insert into MobileData values
+-- (1,9815641692,null,null),
+-- (2,7009208596,8525129811,null),
+-- (3,null,null,null)
+
+-- select  * from Mobiledata;
+-- select id , coalesce(telephone_no, mobile_no, alternate_no) as mobile_no
+-- from Mobiledata;
+-- select salemonth , salesamount , first_value(salesamount) over(order by salesamount) as first_month
+-- from sales;
+-- select saleid, salemonth , salesamount - first_value(salesamount) over(order by saleid) as profit_compared
+-- from sales;
+select saleid, salesamount , salemonth , last_value(salesamount) over(order by saleid rows between unbounded preceding and unbounded following)
+as sales_profit from sales ;
+
