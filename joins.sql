@@ -111,8 +111,24 @@
 -- from product;
 -- select productid , productname , price , dense_rank() over(order by price desc) as ranking
 -- from product;
-select * from(select *  ,row_number() 
-over(partition by productname order by price desc) as row_num 
-from product)
-where row_num=1 ;
-
+-- select * from(select *  ,row_number() 
+-- over(partition by productname order by price desc) as row_num 
+-- from product)
+-- where row_num=1 ;
+-- CREATE TABLE Sales
+-- (
+--  SaleID INT PRIMARY KEY,
+--  SaleMonth VARCHAR(20),
+--  SalesAmount INT
+-- );
+-- INSERT INTO Sales VALUES
+-- (1,'January',50000),
+-- (2,'February',55000),
+-- (3,'March',60000),
+-- (4,'April',58000),
+-- (5,'May',65000),
+-- (6,'June',70000);
+-- select * from sales ;
+-- select saleid , salemonth , lag(salesamount)
+-- over(order by saleid )
+-- as perivous_sales from Sales;
