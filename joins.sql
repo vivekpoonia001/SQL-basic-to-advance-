@@ -155,6 +155,9 @@
 -- from sales;
 -- select saleid, salemonth , salesamount - first_value(salesamount) over(order by saleid) as profit_compared
 -- from sales;
-select saleid, salesamount , salemonth , last_value(salesamount) over(order by saleid rows between unbounded preceding and unbounded following)
-as sales_profit from sales ;
+-- select saleid, salesamount , salemonth , last_value(salesamount) over(order by saleid rows between unbounded preceding and unbounded following)
+-- as sales_profit from sales ;
+
+select EmployeeName , Salary , ROW_NUMBER() over(order by Salary) as RowNUm from employees
+-- select EmployeeName,Salary from employees order by Salary ;
 

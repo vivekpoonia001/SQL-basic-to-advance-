@@ -17,8 +17,7 @@
             "server": "localhost",
             "port": 5432,
             "driver": "PostgreSQL",
-            "name": "Company Master",
-            "group": "Local ",
+            "name": "Local Postgres",
             "database": "company_master",
             "username": "postgres",
             "password": "Jaat@123"
@@ -29,8 +28,9 @@
             "server": "localhost",
             "port": 5432,
             "driver": "PostgreSQL",
-            "name": "Local Postgres",
-            "database": "company_master",
+            "name": "ecommerce_project",
+            "group": "Local ",
+            "database": "ecommerce_project",
             "username": "postgres",
             "password": "Jaat@123"
         }

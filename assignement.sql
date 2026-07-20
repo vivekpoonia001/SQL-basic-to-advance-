@@ -138,7 +138,9 @@
 -- join categories c on c.categoryid = p.categoryid)
 -- where rn=1;
 select categoryname, price , productname from
-(select c.categoryname, p.price , p.productname,
-row_number() over(partition by p.categoryid  order by p.price desc ) as rn from produ_ct p
-join categories c on c.categoryid = p.categoryid)
-where rn<=2;
+-- (select c.categoryname, p.price , p.productname,
+-- row_number() over(partition by p.categoryid  order by p.price desc ) as rn from produ_ct p
+-- join categories c on c.categoryid = p.categoryid)
+-- where rn<=2;
+select * from produ_ct
+where price> all (select price from produ_ct where categoryid>2)
