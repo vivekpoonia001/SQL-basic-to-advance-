@@ -1,0 +1,8 @@
+CREATE TABLE Employees1
+(
+    EmployeeID INT PRIMARY KEY,
+    EmployeeName VARCHAR(50),
+    Department VARCHAR(30),
+    Salary INT,
+    ManagerID INT
+);

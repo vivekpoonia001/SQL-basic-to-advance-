@@ -207,9 +207,3 @@ as (
 )
 select * from high_pay
 
-with dp_avg 
-as (
-    select department , avg(monthly_salary)
-    from msk 
-    group by department 
-), 
