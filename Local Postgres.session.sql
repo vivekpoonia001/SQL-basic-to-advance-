@@ -37,8 +37,32 @@
 -- from employees1;
 -- select * from emp_details;
 -- create view emp_det as 
-SELECT  EmployeeID , EmployeeName , Salary , department
-from employees1 
-where department = 'HR';
-select * from emp_det;
-alter
+-- SELECT  EmployeeID , EmployeeName , Salary , department
+-- from employees1 
+-- where department = 'HR';
+-- select * from emp_det;
+-- create or Replace view emp_det as 
+-- select EmployeeID , EmployeeName , Salary 
+-- from employees1
+-- where department = 'IT';
+-- select * from emp_det;
+
+
+-- Procedures 
+-- create procedure ash_s 
+-- @dept varchar(20)
+-- as
+-- begin 
+-- select * from employees1 
+-- end;
+-- call ash_s;
+-- indexss 
+-- create index indeid 
+-- on employees1(EmployeeName);
+-- select * from employees1 
+-- where EmployeeName  ='Rahul';
+create index bth 
+on employees1(Department , Salary);
+select * from employees1
+where Department = 'IT'
+and Salary >50000;
